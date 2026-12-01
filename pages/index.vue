@@ -52,11 +52,11 @@
               !$store.state.user.access?.length
             "
             id="pretplata-promo"
-            to="/pretplata/black-friday-popust?utm_source=index_header&utm_medium=direct&utm_campaign=pretplata&utm_content=index_header"
+            to="/pretplata/podrska-telegramu?utm_source=index_header&utm_medium=direct&utm_campaign=pretplata&utm_content=index_header"
             class="newbtn gift-btn"
           >
-            <span class="poklonMobile">Black Friday</span
-            ><span class="poklon">Black Friday</span></app-link
+            <span class="poklonMobile">Popust -50%</span
+            ><span class="poklon">Popust -50%</span></app-link
           >
           <a
             v-show="!canLogIn"
@@ -120,9 +120,9 @@
             <app-link
               v-show="!$store.state.user.access"
               id="pretplatite se - header"
-              to="/pretplata/black-friday-popust?utm_source=index_menu&utm_medium=direct&utm_campaign=pretplata&utm_content=index_menu"
+              to="/pretplata/podrska-telegramu?utm_source=index_menu&utm_medium=direct&utm_campaign=pretplata&utm_content=index_menu"
               class="newbtn"
-              >Black Friday</app-link
+              >Popust -50%</app-link
             >
             <a
               v-show="!canLogIn"
@@ -333,8 +333,8 @@
         style="width: 100%"
       />
     </app-link>
-    <!-- <Books v-show="$store.state.user.access?.length" /> -->
-    <div v-show="$store.state.user.access?.length" class="full relative">
+    <Books v-show="$store.state.user.access?.length" />
+    <!-- <div v-show="$store.state.user.access?.length" class="full relative">
       <app-link
         to="https://knjige.telegram.hr/?utm_source=homepage_banner_desktop&utm_medium=direct&utm_campaign=black-friday&utm_content=homepage_banner_desktop"
         class="f32 full flex relative center mobile-side-pad f32-darkened-bg shoo-bottom center bannerMediumMaxWidth desktop-only"
@@ -356,7 +356,7 @@
           style="width: 100%"
         />
       </app-link>
-    </div>
+    </div> -->
     <client-only>
       <div v-if="!hasPremium" class="full relative">
         <offers-premium></offers-premium>
