@@ -52,7 +52,7 @@
               !$store.state.user.access?.length
             "
             id="pretplata-promo"
-            to="/pretplata/podrska-telegramu?utm_source=index_header&utm_medium=direct&utm_campaign=pretplata&utm_content=index_header"
+            to="/pretplata/50-popust?utm_source=index_header&utm_medium=direct&utm_campaign=pretplata&utm_content=index_header"
             class="newbtn gift-btn"
           >
             <span class="poklonMobile">Popust -50%</span
@@ -120,7 +120,7 @@
             <app-link
               v-show="!$store.state.user.access"
               id="pretplatite se - header"
-              to="/pretplata/podrska-telegramu?utm_source=index_menu&utm_medium=direct&utm_campaign=pretplata&utm_content=index_menu"
+              to="/pretplata/50-popust?utm_source=index_menu&utm_medium=direct&utm_campaign=pretplata&utm_content=index_menu"
               class="newbtn"
               >Popust -50%</app-link
             >

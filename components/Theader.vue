@@ -26,8 +26,8 @@
               id="pretplatite se - burger menu"
               :to="
                 $route.fullPath.includes('telesport')
-                  ? '/pretplata/podrska-telegramu?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
-                  : '/pretplata/podrska-telegramu?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
+                  ? '/pretplata/50-popust?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
+                  : '/pretplata/50-popust?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
               "
               class="signup-btn sub-btn"
               >Popust -50%</app-link
@@ -401,8 +401,8 @@
               id="pretplata-promo"
               :to="
                 $route.fullPath.includes('telesport')
-                  ? '/pretplata/podrska-telegramu?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
-                  : '/pretplata/podrska-telegramu?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
+                  ? '/pretplata/50-popust?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
+                  : '/pretplata/50-popust?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
               "
               :class="[
                 'newbtn',
@@ -422,7 +422,7 @@
                 !$route.fullPath.includes('super1')
               "
               id="pretplata-promo"
-              to="/pretplata/poklon/"
+              to="/pretplata/poklon-popust/"
               class="newbtn"
               >Poklonite pretplatu</app-link
             >
