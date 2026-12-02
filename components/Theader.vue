@@ -26,11 +26,11 @@
               id="pretplatite se - burger menu"
               :to="
                 $route.fullPath.includes('telesport')
-                  ? '/pretplata/black-friday-popust'
-                  : '/pretplata/black-friday-popust?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
+                  ? '/pretplata/podrska-telegramu?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
+                  : '/pretplata/podrska-telegramu?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
               "
               class="signup-btn sub-btn"
-              >Black Friday</app-link
+              >Popust -50%</app-link
             >
             <a v-show="canLogIn" class="signup-btn" @click.prevent="login"
               >Prijava</a
@@ -401,8 +401,8 @@
               id="pretplata-promo"
               :to="
                 $route.fullPath.includes('telesport')
-                  ? '/pretplata/black-friday-popust/'
-                  : '/pretplata/black-friday-popust?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
+                  ? '/pretplata/podrska-telegramu?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
+                  : '/pretplata/podrska-telegramu?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
               "
               :class="[
                 'newbtn',
@@ -412,8 +412,8 @@
             >
               {{
                 !$route.fullPath.includes('telesport')
-                  ? 'Black Friday'
-                  : 'Black Friday'
+                  ? 'Popust -50%'
+                  : 'Popust -50%'
               }}</app-link
             >
             <app-link
