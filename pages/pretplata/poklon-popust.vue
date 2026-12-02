@@ -25,7 +25,6 @@
       <div>
         <PretplataPayment
           :allow-terms-change="false"
-          :allow-bank="false"
           :term="selectedTerm"
           :payment-type="payment"
           :annual-price="annualPrice"
