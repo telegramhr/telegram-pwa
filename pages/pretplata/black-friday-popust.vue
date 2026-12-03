@@ -65,6 +65,9 @@
 
 <script>
 export default {
+  middleware({ redirect }) {
+    redirect(302, '/pretplata')
+  },
   data() {
     return {
       loading: false,

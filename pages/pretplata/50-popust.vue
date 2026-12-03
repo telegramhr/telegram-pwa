@@ -117,7 +117,7 @@ export default {
       selectedTerm: 'annual',
       payment: 'trustpay_recurrent',
       email: this.$store.state.user.email,
-      urlKey: 'half-off-2025',
+      urlKey: 'december-2026',
       canLogIn: true,
       discount: 0,
       testimonials: TESTIMONIALS,
