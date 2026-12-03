@@ -52,7 +52,7 @@
               !$store.state.user.access?.length
             "
             id="pretplata-promo"
-            to="/pretplata/podrska-telegramu?utm_source=index_header&utm_medium=direct&utm_campaign=pretplata&utm_content=index_header"
+            to="/pretplata/50-popust?utm_source=index_header&utm_medium=direct&utm_campaign=pretplata&utm_content=index_header"
             class="newbtn gift-btn"
           >
             <span class="poklonMobile">Popust -50%</span
@@ -120,7 +120,7 @@
             <app-link
               v-show="!$store.state.user.access"
               id="pretplatite se - header"
-              to="/pretplata/podrska-telegramu?utm_source=index_menu&utm_medium=direct&utm_campaign=pretplata&utm_content=index_menu"
+              to="/pretplata/50-popust?utm_source=index_menu&utm_medium=direct&utm_campaign=pretplata&utm_content=index_menu"
               class="newbtn"
               >Popust -50%</app-link
             >
@@ -312,36 +312,36 @@
     </div>
     <app-link
       v-show="!$store.state.user.access?.length"
-      to="/pretplata/black-friday-popust/?utm_source=homepage_banner_desktop&utm_medium=direct&utm_campaign=black-friday-popust&utm_content=homepage_banner_desktop"
+      to="/pretplata/50-popust/?utm_source=homepage_banner_desktop&utm_medium=direct&utm_campaign=50-popust&utm_content=homepage_banner_desktop"
       class="f32 full flex relative center mobile-side-pad f32-darkened-bg shoo-bottom center bannerMediumMaxWidth desktop-only"
     >
       <img
-        src="@/assets/img/pretplata/bf-2026/bf-2026-banner.png"
-        alt="Desktop banner za popust na Black Friday pretplatu"
+        src="@/assets/img/homepage/blagdani_desktop.png"
+        alt="Desktop banner za blagdanski popust na pretplatu"
         class="desktop-only"
       />
     </app-link>
     <app-link
       v-show="!$store.state.user.access?.length"
-      to="/pretplata/black-friday-popust/?utm_source=homepage_banner_mob&utm_medium=direct&utm_campaign=black-friday-popust&utm_content=homepage_banner_mob"
+      to="/pretplata/50-popust/?utm_source=homepage_banner_mob&utm_medium=direct&utm_campaign=blagdanski-popust&utm_content=homepage_banner_mob"
       class="f32 full flex relative center mobile-side-pad f32-darkened-bg shoo-bottom center bannerMediumMaxWidth mobile-only"
     >
       <img
-        src="@/assets/img/pretplata/bf-2026/bf-2026-banner-mob.png"
-        alt="Mobile banner za popust na Black Friday pretplatu"
+        src="@/assets/img/homepage/blagdani_mob.png"
+        alt="Mobile banner za blagdanski popust na pretplatu"
         class="mobile-only"
         style="width: 100%"
       />
     </app-link>
-    <Books v-show="$store.state.user.access?.length" />
-    <!-- <div v-show="$store.state.user.access?.length" class="full relative">
+    <!--<Books v-show="$store.state.user.access?.length" /> -->
+    <div v-show="$store.state.user.access?.length" class="full relative">
       <app-link
         to="https://knjige.telegram.hr/?utm_source=homepage_banner_desktop&utm_medium=direct&utm_campaign=black-friday&utm_content=homepage_banner_desktop"
         class="f32 full flex relative center mobile-side-pad f32-darkened-bg shoo-bottom center bannerMediumMaxWidth desktop-only"
       >
         <img
-          src="@/assets/img/knjige/black_friday/cyber_desktop.png"
-          alt="Black Friday popusti: do 65% popusta na hit naslove u webshopu Telegram Knjiga"
+          src="@/assets/img/knjige/blagdani/desktop.png"
+          alt="Blagdanski popusti: do 65% popusta na hit naslove u webshopu Telegram Knjiga"
           class="desktop-only"
         />
       </app-link>
@@ -350,13 +350,13 @@
         class="f32 full flex relative center mobile-side-pad f32-darkened-bg shoo-bottom center bannerMediumMaxWidth mobile-only"
       >
         <img
-          src="@/assets/img/knjige/black_friday/cyber_mob.png"
-          alt="Black Friday popusti: do 65% popusta na hit naslove u webshopu Telegram Knjiga"
+          src="@/assets/img/knjige/blagdani/mob.png"
+          alt="Blagdanski popusti: do 65% popusta na hit naslove u webshopu Telegram Knjiga"
           class="mobile-only"
           style="width: 100%"
         />
       </app-link>
-    </div> -->
+    </div>
     <client-only>
       <div v-if="!hasPremium" class="full relative">
         <offers-premium></offers-premium>

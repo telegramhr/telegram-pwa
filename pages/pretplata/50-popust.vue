@@ -1,36 +1,30 @@
 <template>
-  <div>
+  <div class="campaign-page page-xmas">
     <div v-if="loading" class="telegram-overlay">
       <span class="telegram-loader"></span>
     </div>
-    <PretplataHero
-      title="Čitajte Telegram cijelu godinu uz čak 50% popusta!"
-      text="Neovisno novinarstvo, dubinske analize i istraživački članci - sada s "
-      highlighted-text="50% popusta u prvoj godini."
-      image-src="devices.png"
-      background-color="#810A06"
-      :logo="true"
-    ></PretplataHero>
-    <div class="content">
-      <div class="box-wrapper">
-        <div id="paymentBoxes" class="boxes">
-          <PretplataNewBoxBozic
-            type="standard"
-            :subscription-type="subscriptionType"
-            :selected="selectedPlan === 'standard'"
-            @select="selectPlan"
-          ></PretplataNewBoxBozic>
-          <PretplataNewBoxBozic
-            type="premium"
-            :subscription-type="subscriptionType"
-            :selected="selectedPlan === 'premium'"
-            @select="selectPlan"
-          ></PretplataNewBoxBozic>
-        </div>
+
+    <HeroBlagdani />
+
+    <div class="content dark-payment">
+      <div id="paymentBoxes" class="boxes">
+        <PretplataNewBoxBozic
+          type="standard"
+          :subscription-type="subscriptionType"
+          :selected="selectedPlan === 'standard'"
+          @select="selectPlan"
+        />
+        <PretplataNewBoxBozic
+          class="box-premium"
+          type="premium"
+          :subscription-type="subscriptionType"
+          :selected="selectedPlan === 'premium'"
+          @select="selectPlan"
+        />
       </div>
       <div>
         <PretplataPayment
-          :allowTermsChange="false"
+          :allow-terms-change="false"
           :term="selectedTerm"
           :payment-type="payment"
           :annual-price="annualPrice"
@@ -63,16 +57,16 @@
         ></PretplataPaymentConfirm>
       </div>
     </div>
-    <Features></Features>
-    <FAQ></FAQ>
-    <Testimonials></Testimonials>
-    <PretplataCTA
-      :text="'Iskoristite 50% popusta na cijelogodišnju pretplatu'"
-      :link="{
-        url: '#paymentBoxes',
-        text: 'Iskoristite ponudu',
-      }"
-    ></PretplataCTA>
+
+    <FeatureTiles class="campaign-section" />
+    <QuoteTestimonials
+      class="campaign-section"
+      title="Što kažu naši Premium pretplatnici"
+      :testimonials="testimonials"
+    />
+    <FinalCtaBlagdani button-link="#paymentBoxes" />
+    <Footer class="campaign-section" dark></Footer>
+
     <client-only>
       <!-- Chatbot Component -->
       <Chatbot />
@@ -81,6 +75,38 @@
 </template>
 
 <script>
+// Same first-year 50% packs as /pretplata/50-popust
+const PLANS = {
+  standard: {
+    pack: 'Telegram_Standard_Godišnja_Pretplata_50%_popust_za prvu godinu',
+    price: '39',
+    monthlyPrice: '7.99',
+  },
+  premium: {
+    pack: 'Telegram_Premium_Godišnja_Pretplata_50%_popust_za prvu godinu',
+    price: '49',
+    monthlyPrice: '9.99',
+  },
+}
+
+const TESTIMONIALS = [
+  {
+    text: 'Telegram opravdano drži posebno mjesto u civilizacijskom ekosustavu',
+    name: 'Emil Tedeschi',
+    description: 'Pretplatnik i poduzetnik',
+  },
+  {
+    text: 'Telegramovo razotkrivanje korupcije pridonosi formiranju zdravijeg društva',
+    name: 'Ivana Gažić',
+    description: 'pretplatnica i predsjednica Zagrebačke burze',
+  },
+  {
+    text: 'Stranice Telegrama u meni bude nadu da nije sve oko nas uzaludno',
+    name: 'Rade Šerbedžija',
+    description: 'pretplatnik i umjetnik',
+  },
+]
+
 export default {
   data() {
     return {
@@ -90,65 +116,53 @@ export default {
       selectedPlan: 'premium',
       selectedTerm: 'annual',
       payment: 'trustpay_recurrent',
-      price: '',
-      pack: 'pretplata-standard',
-      term: 'pretplata-godisnje',
-      annualPrice: '',
-      monthlyPrice: '',
-      promo_code: '',
       email: this.$store.state.user.email,
-      password: '',
-      showPassword: false,
-      terms: false,
-      privacy: false,
-      auth: 0,
-      urlKey: 'half-off-2025',
-      instance: null,
-      customerId: null,
-      iframeUrl: '',
+      urlKey: 'december-2026',
       canLogIn: true,
-      voucher_log_id: null,
       discount: 0,
-      loadingPromo: false,
-      promo_error: '',
+      testimonials: TESTIMONIALS,
     }
   },
   computed: {
+    plan() {
+      return PLANS[this.selectedPlan]
+    },
+    pack() {
+      return this.plan.pack
+    },
+    price() {
+      return this.plan.price
+    },
+    annualPrice() {
+      return this.plan.price
+    },
+    monthlyPrice() {
+      return this.plan.monthlyPrice
+    },
     loginError() {
       return this.$store.state.user.error
     },
     loggedIn() {
       return !!this.$store.state.user.id
     },
-    userEmail() {
-      return this.$store.state.user.email
-    },
-  },
-  mounted() {
-    this.calculatePrice()
   },
   methods: {
-    handleSubscriptionChange(type) {
-      this.subscriptionType = type
-      this.calculatePrice()
-    },
     handleUpdateLoading(state) {
       this.loading = state
     },
     handleUpdateDiscount(value) {
       this.discount = value
     },
-    selectPlan(planType) {
-      this.selectedPlan = planType
-      this.calculatePrice()
+    selectPlan(plan) {
+      if (!PLANS[plan]) return
+      this.selectedPlan = plan
+      this.discount = 0
     },
     selectTerm(term) {
       this.selectedTerm = term
-      this.calculatePrice()
     },
     selectPaymentType(paymentType) {
       this.payment = paymentType
-      this.calculatePrice()
     },
     updateEmail(email) {
       this.email = email
@@ -156,101 +170,48 @@ export default {
     updateCanLogIn(value) {
       this.canLogIn = value
     },
-    calculatePrice() {
-      switch (this.subscriptionType) {
-        case 'individual':
-          this.discount = 0
-          this.urlKey = 'half-off-2025'
-          switch (this.selectedPlan) {
-            case 'standard':
-              this.pack =
-                'Telegram_Standard_Godišnja_Pretplata_50%_popust_za prvu godinu'
-              this.price = '39'
-              this.monthlyPrice = '7.99'
-              this.annualPrice = '39'
-              break
-            case 'premium':
-              this.pack =
-                'Telegram_Premium_Godišnja_Pretplata_50%_popust_za prvu godinu'
-              this.price = '49'
-              this.monthlyPrice = '9.99'
-              this.annualPrice = '49'
-              break
-          }
-          break
-        case 'family':
-          this.discount = 0
-          this.urlKey = 'family'
-          switch (this.selectedPlan) {
-            case 'standard':
-              if (this.selectedTerm === 'monthly') {
-                this.pack = 'telegram_standard_4_tjedna_family_pretplata_admin'
-                this.price = '16.79'
-              } else {
-                this.pack = 'telegram_standard_godisnja_family_pretplata_admin'
-                this.price = '166'
-              }
-              this.monthlyPrice = '16.79'
-              this.annualPrice = '166'
-              break
-            case 'premium':
-              if (this.selectedTerm === 'monthly') {
-                this.pack = 'telegram_premium_4_tjedna_family_pretplata_admin'
-                this.price = '20.99'
-              } else {
-                this.pack = 'telegram_premium_godisnja_family_pretplata_admin'
-                this.price = '208'
-              }
-              this.monthlyPrice = '20.99'
-              this.annualPrice = '208'
-              break
-          }
-          break
-      }
-    },
   },
 
   head() {
+    const title = 'Telegram.hr Blagdanska akcija - 50% popusta na pretplatu'
+    const description =
+      'Blagdani su idealna prilika da počnete novu godinu informirani. Neovisno novinarstvo, dubinske analize i istraživački članci uz 50% popusta na godišnju pretplatu.'
+    const url = 'https://www.telegram.hr/pretplata/50-popust/'
+    // TODO: replace with the final share image (1200x630 recommended)
+    const image =
+      'https://www.telegram.hr/wp-content/uploads/2026/11/popust-telegram-50-share.png'
     return {
-      title: 'Telegram.hr Pretplata - 50% popusta za prvu godinu',
+      title,
       meta: [
-        {
-          hid: 'description',
-          name: 'description',
-          content: 'Odaberite jedan od paketa i podržite nas',
-        },
+        { hid: 'description', name: 'description', content: description },
+        { hid: 'og:type', property: 'og:type', content: 'website' },
+        { hid: 'og:site_name', property: 'og:site_name', content: 'Telegram' },
+        { hid: 'og:locale', property: 'og:locale', content: 'hr_HR' },
+        { hid: 'og:title', property: 'og:title', content: title },
         {
           hid: 'og:description',
-          name: 'og:description',
-          content: 'Odaberite jedan od paketa i podržite nas',
+          property: 'og:description',
+          content: description,
         },
+        { hid: 'og:url', property: 'og:url', content: url },
+        { hid: 'og:image', property: 'og:image', content: image },
+        { hid: 'og:image:width', property: 'og:image:width', content: '1200' },
+        { hid: 'og:image:height', property: 'og:image:height', content: '630' },
+        { hid: 'og:image:alt', property: 'og:image:alt', content: title },
         {
-          hid: 'og:title',
-          name: 'og:title',
-          property: 'og:title',
-          content: 'Telegram.hr Pretplata - 50% popusta za prvu godinu',
+          hid: 'twitter:card',
+          name: 'twitter:card',
+          content: 'summary_large_image',
         },
+        { hid: 'twitter:title', name: 'twitter:title', content: title },
         {
-          hid: 'og:image',
-          name: 'og:image',
-          property: 'og:image',
-          content:
-            'https://www.telegram.hr/wp-content/uploads/2026/07/50-1.png',
+          hid: 'twitter:description',
+          name: 'twitter:description',
+          content: description,
         },
-        {
-          hid: 'og:url',
-          name: 'og:url',
-          property: 'og:url',
-          content: 'https://www.telegram.hr/pretplata/50-popust/',
-        },
+        { hid: 'twitter:image', name: 'twitter:image', content: image },
       ],
-      link: [
-        {
-          hid: 'canonical',
-          rel: 'canonical',
-          href: 'https://www.telegram.hr/pretplata/50-popust/',
-        },
-      ],
+      link: [{ hid: 'canonical', rel: 'canonical', href: url }],
       script: [
         {
           hid: 'jquery',
@@ -266,75 +227,11 @@ export default {
 }
 </script>
 
-<style scoped>
-.telegram-overlay {
-  position: fixed;
-  top: 0;
-  z-index: 101;
-  height: 100%;
-  width: 100%;
-  text-align: center;
-  align-content: center;
-  background: rgb(0, 0, 0, 0.5);
-}
-.telegram-loader {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: inline-block;
-  position: relative;
-  border: 10px solid;
-  box-sizing: border-box;
-  animation: animloader 1s linear infinite alternate;
-}
+<style scoped src="~/assets/css/pretplata-campaign.css"></style>
 
-@keyframes animloader {
-  0% {
-    border-color: #ae3737 rgba(255, 255, 255, 0) rgba(255, 255, 255, 0)
-      rgba(255, 255, 255, 0);
-  }
-  33% {
-    border-color: #ae3737 #ae3737 rgba(255, 255, 255, 0) rgba(255, 255, 255, 0);
-  }
-  66% {
-    border-color: #ae3737 #ae3737 #ae3737 rgba(255, 255, 255, 0);
-  }
-  100% {
-    border-color: #ae3737 #ae3737 #ae3737 #ae3737;
-  }
-}
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 24px 16px 60px 16px;
-  margin: 0 auto;
-  max-width: 865px;
-}
-.box-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  justify-content: space-between;
-}
-.boxes {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  width: 100%;
-  margin: 0 auto;
-  max-width: 865px;
-}
-@media screen and (min-width: 1024px) {
-  .content {
-    padding: 40px 0px 60px 0px;
-  }
-  .boxes {
-    flex-direction: row;
-    gap: 60px;
-  }
-  .box-wrapper {
-    gap: 24px;
-  }
+<style scoped>
+.page-xmas {
+  --page-bg: #051829;
+  --quote-accent: #fff;
 }
 </style>

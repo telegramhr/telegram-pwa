@@ -1,37 +1,30 @@
 <template>
-  <div>
+  <div class="campaign-page page-gift">
     <div v-if="loading" class="telegram-overlay">
       <span class="telegram-loader"></span>
     </div>
-    <PretplataHero
-      title="Poklon koji se otvara iz dana u dan - sada s 50% popusta."
-      text="Darujte svojim najmilijima godinu neovisnog novinarstva, analiza i ekskluzivnih tekstova uz "
-      highlighted-text="50% popusta."
-      image-src="devices_poklon.png"
-      background-color="#324D78"
-      :logo="true"
-    ></PretplataHero>
-    <div class="content">
-      <div class="box-wrapper">
-        <div id="paymentBoxes" class="boxes">
-          <PretplataNewBoxBozic
-            type="standard"
-            :subscription-type="subscriptionType"
-            :selected="selectedPlan === 'standard'"
-            @select="selectPlan"
-          ></PretplataNewBoxBozic>
-          <PretplataNewBoxBozic
-            type="premium"
-            :subscription-type="subscriptionType"
-            :selected="selectedPlan === 'premium'"
-            @select="selectPlan"
-          ></PretplataNewBoxBozic>
-        </div>
+
+    <HeroPoklon />
+
+    <div class="content dark-payment">
+      <div id="paymentBoxes" class="boxes">
+        <PretplataNewBoxBozic
+          type="standard"
+          :subscription-type="subscriptionType"
+          :selected="selectedPlan === 'standard'"
+          @select="selectPlan"
+        />
+        <PretplataNewBoxBozic
+          class="box-premium"
+          type="premium"
+          :subscription-type="subscriptionType"
+          :selected="selectedPlan === 'premium'"
+          @select="selectPlan"
+        />
       </div>
       <div>
         <PretplataPayment
-          :allowTermsChange="false"
-          :allowBank="false"
+          :allow-terms-change="false"
           :term="selectedTerm"
           :payment-type="payment"
           :annual-price="annualPrice"
@@ -43,7 +36,7 @@
         />
         <PretplataLoginGiftData
           :gift-email="giftEmail"
-          :gift-date="giftDate_formatted"
+          :gift-date="giftDateFormatted"
           @updateGiftEmail="updateGiftEmail"
           @updateGiftDate="updateGiftDate"
         ></PretplataLoginGiftData>
@@ -67,28 +60,21 @@
           :email="email"
           :discounted-amount="discount"
           :gift-email="giftEmail"
-          :gift-date="giftDate_formatted"
+          :gift-date="giftDateFormatted"
           @updateLoading="handleUpdateLoading"
           @updateDiscount="handleUpdateDiscount"
         ></PretplataPaymentConfirm>
       </div>
     </div>
-    <Features></Features>
-    <FAQ></FAQ>
-    <HowTo
-      :link="{
-        url: '#paymentBoxes',
-        text: 'Darujte pretplatu',
-      }"
-    ></HowTo>
-    <Testimonials></Testimonials>
-    <PretplataCTA
-      :text="'Iskoristite 50% popusta na poklon pretplatu'"
-      :link="{
-        url: '#paymentBoxes',
-        text: 'Darujte pretplatu',
-      }"
-    ></PretplataCTA>
+
+    <FeatureTiles class="campaign-section" />
+    <QuoteTestimonials
+      class="campaign-section"
+      title="Što kažu naši Premium pretplatnici"
+    />
+    <FinalCtaPoklon button-link="#paymentBoxes" />
+    <Footer class="campaign-section" dark></Footer>
+
     <client-only>
       <!-- Chatbot Component -->
       <Chatbot />
@@ -97,93 +83,97 @@
 </template>
 
 <script>
+// Same 50% gift packs as /pretplata/poklon-popust
+const PLANS = {
+  standard: {
+    pack: 'Telegram_Standard_Poklon 2024_blagdanski_popust',
+    price: '39',
+    monthlyPrice: '7.99',
+  },
+  premium: {
+    pack: 'Telegram_Premium_Poklon_2024_blagdanski_popust',
+    price: '49',
+    monthlyPrice: '9.99',
+  },
+}
+
+const pad = (n) => String(n).padStart(2, '0')
+
+// "+01:00" style offset, as the CRM expects for gift_starts_at
+const timezoneOffset = (offsetMinutes) => {
+  if (offsetMinutes === 0) return 'Z'
+  const sign = offsetMinutes > 0 ? '-' : '+'
+  const abs = Math.abs(offsetMinutes)
+  return `${sign}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`
+}
+
 export default {
   data() {
     return {
       loading: false,
-      loginUrl: 'poklon-popust',
       subscriptionType: 'individual',
+      loginUrl: 'poklon-popust',
       selectedPlan: 'premium',
       selectedTerm: 'annual',
       payment: 'trustpay_recurrent',
-      price: '',
-      pack: 'pretplata-standard',
-      term: 'pretplata-godisnje',
-      annualPrice: '',
-      monthlyPrice: '',
-      promo_code: '',
       email: this.$store.state.user.email,
-      password: '',
-      showPassword: false,
-      terms: false,
-      privacy: false,
-      auth: 0,
-      urlKey: 'half-off-2025',
-      instance: null,
-      customerId: null,
-      iframeUrl: '',
+      urlKey: 'december-2026',
       canLogIn: true,
-      voucher_log_id: null,
       discount: 0,
-      loadingPromo: false,
-      promo_error: '',
       giftEmail: '',
-      giftDate: null, // Default to current date and time
+      giftDate: '',
     }
   },
   computed: {
+    plan() {
+      return PLANS[this.selectedPlan]
+    },
+    pack() {
+      return this.plan.pack
+    },
+    price() {
+      return this.plan.price
+    },
+    annualPrice() {
+      return this.plan.price
+    },
+    monthlyPrice() {
+      return this.plan.monthlyPrice
+    },
     loginError() {
       return this.$store.state.user.error
     },
     loggedIn() {
       return !!this.$store.state.user.id
     },
-    userEmail() {
-      return this.$store.state.user.email
-    },
-    giftDate_formatted() {
-      const d = new Date(Date.parse(this.giftDate))
+    // empty until a valid date is picked, so checkout waits for it
+    giftDateFormatted() {
+      const d = new Date(this.giftDate)
+      if (!this.giftDate || Number.isNaN(d.getTime())) return ''
       return (
-        d.getFullYear() +
-        '-' +
-        this.pad(d.getMonth() + 1) +
-        '-' +
-        this.pad(d.getDate()) +
-        'T' +
-        this.pad(d.getHours()) +
-        ':' +
-        this.pad(d.getMinutes()) +
-        ':' +
-        this.pad(d.getSeconds()) +
-        this.timezoneOffset(d.getTimezoneOffset())
+        `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` +
+        `T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}` +
+        timezoneOffset(d.getTimezoneOffset())
       )
     },
   },
-  mounted() {
-    this.calculatePrice()
-  },
   methods: {
-    handleSubscriptionChange(type) {
-      this.subscriptionType = type
-      this.calculatePrice()
-    },
     handleUpdateLoading(state) {
       this.loading = state
     },
     handleUpdateDiscount(value) {
       this.discount = value
     },
-    selectPlan(planType) {
-      this.selectedPlan = planType
-      this.calculatePrice()
+    selectPlan(plan) {
+      if (!PLANS[plan]) return
+      this.selectedPlan = plan
+      this.discount = 0
     },
     selectTerm(term) {
       this.selectedTerm = term
-      this.calculatePrice()
     },
     selectPaymentType(paymentType) {
       this.payment = paymentType
-      this.calculatePrice()
     },
     updateEmail(email) {
       this.email = email
@@ -197,112 +187,48 @@ export default {
     updateCanLogIn(value) {
       this.canLogIn = value
     },
-    calculatePrice() {
-      switch (this.subscriptionType) {
-        case 'individual':
-          this.discount = 0
-          this.urlKey = 'half-off-2025'
-          switch (this.selectedPlan) {
-            case 'standard':
-              this.pack = 'Telegram_Standard_Poklon 2024_blagdanski_popust'
-              this.price = '39'
-              this.monthlyPrice = '7.99'
-              this.annualPrice = '39'
-              break
-            case 'premium':
-              this.pack = 'Telegram_Premium_Poklon_2024_blagdanski_popust'
-              this.price = '49'
-              this.monthlyPrice = '9.99'
-              this.annualPrice = '49'
-              break
-          }
-          break
-        case 'family':
-          this.discount = 0
-          this.urlKey = 'family'
-          switch (this.selectedPlan) {
-            case 'standard':
-              if (this.selectedTerm === 'monthly') {
-                this.pack = 'telegram_standard_4_tjedna_family_pretplata_admin'
-                this.price = '16.79'
-              } else {
-                this.pack = 'telegram_standard_godisnja_family_pretplata_admin'
-                this.price = '166'
-              }
-              this.monthlyPrice = '16.79'
-              this.annualPrice = '166'
-              break
-            case 'premium':
-              if (this.selectedTerm === 'monthly') {
-                this.pack = 'telegram_premium_4_tjedna_family_pretplata_admin'
-                this.price = '20.99'
-              } else {
-                this.pack = 'telegram_premium_godisnja_family_pretplata_admin'
-                this.price = '208'
-              }
-              this.monthlyPrice = '20.99'
-              this.annualPrice = '208'
-              break
-          }
-          break
-      }
-    },
-    pad(n) {
-      return n < 10 ? '0' + n : n
-    },
-    timezoneOffset(offset) {
-      if (offset === 0) {
-        return 'Z'
-      }
-      const sign = offset > 0 ? '-' : '+'
-      offset = Math.abs(offset)
-      return (
-        sign + this.pad(Math.floor(offset / 60)) + ':' + this.pad(offset % 60)
-      )
-    },
   },
 
   head() {
+    const title = 'Telegram.hr Poklon pretplata - 50% blagdanskog popusta'
+    const description =
+      'Darujte ono što vrijedi čitati. Godinu dana neovisnog novinarstva, ekskluzivnih priča i analiza uz 50% popusta na Telegram poklon pretplatu.'
+    const url = 'https://www.telegram.hr/pretplata/poklon-popust/'
+    // TODO: replace with the final share image (1200x630 recommended)
+    const image =
+      'https://www.telegram.hr/wp-content/uploads/2026/11/popust-poklon-50-share.png'
     return {
-      title: 'Telegram.hr Pretplata Poklon - 50% popusta za prvu godinu',
+      title,
       meta: [
-        {
-          hid: 'description',
-          name: 'description',
-          content: 'Odaberite jedan od paketa i podržite nas',
-        },
+        { hid: 'description', name: 'description', content: description },
+        { hid: 'og:type', property: 'og:type', content: 'website' },
+        { hid: 'og:site_name', property: 'og:site_name', content: 'Telegram' },
+        { hid: 'og:locale', property: 'og:locale', content: 'hr_HR' },
+        { hid: 'og:title', property: 'og:title', content: title },
         {
           hid: 'og:description',
-          name: 'og:description',
-          content: 'Odaberite jedan od paketa i podržite nas',
+          property: 'og:description',
+          content: description,
         },
+        { hid: 'og:url', property: 'og:url', content: url },
+        { hid: 'og:image', property: 'og:image', content: image },
+        { hid: 'og:image:width', property: 'og:image:width', content: '1200' },
+        { hid: 'og:image:height', property: 'og:image:height', content: '630' },
+        { hid: 'og:image:alt', property: 'og:image:alt', content: title },
         {
-          hid: 'og:title',
-          name: 'og:title',
-          property: 'og:title',
-          content: 'Telegram.hr Pretplata Poklon - 50% popusta za prvu godinu',
+          hid: 'twitter:card',
+          name: 'twitter:card',
+          content: 'summary_large_image',
         },
+        { hid: 'twitter:title', name: 'twitter:title', content: title },
         {
-          hid: 'og:image',
-          name: 'og:image',
-          property: 'og:image',
-          content:
-            'https://www.telegram.hr/wp-content/uploads/2025/12/gift.png',
+          hid: 'twitter:description',
+          name: 'twitter:description',
+          content: description,
         },
-        {
-          hid: 'og:url',
-          name: 'og:url',
-          property: 'og:url',
-          content: 'https://www.telegram.hr/pretplata/poklon-popust/',
-        },
+        { hid: 'twitter:image', name: 'twitter:image', content: image },
       ],
-      link: [
-        {
-          hid: 'canonical',
-          rel: 'canonical',
-          href: 'https://www.telegram.hr/pretplata/poklon-popust/',
-        },
-      ],
+      link: [{ hid: 'canonical', rel: 'canonical', href: url }],
       script: [
         {
           hid: 'jquery',
@@ -318,75 +244,27 @@ export default {
 }
 </script>
 
-<style scoped>
-.telegram-overlay {
-  position: fixed;
-  top: 0;
-  z-index: 101;
-  height: 100%;
-  width: 100%;
-  text-align: center;
-  align-content: center;
-  background: rgb(0, 0, 0, 0.5);
-}
-.telegram-loader {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: inline-block;
-  position: relative;
-  border: 10px solid;
-  box-sizing: border-box;
-  animation: animloader 1s linear infinite alternate;
-}
+<style scoped src="~/assets/css/pretplata-campaign.css"></style>
 
-@keyframes animloader {
-  0% {
-    border-color: #ae3737 rgba(255, 255, 255, 0) rgba(255, 255, 255, 0)
-      rgba(255, 255, 255, 0);
-  }
-  33% {
-    border-color: #ae3737 #ae3737 rgba(255, 255, 255, 0) rgba(255, 255, 255, 0);
-  }
-  66% {
-    border-color: #ae3737 #ae3737 #ae3737 rgba(255, 255, 255, 0);
-  }
-  100% {
-    border-color: #ae3737 #ae3737 #ae3737 #ae3737;
+<style scoped>
+.page-gift {
+  --page-bg: #062714;
+  /* Figma: white quote marks and accents on phones, red on desktop */
+  --quote-accent: #fff;
+}
+@media screen and (min-width: 1024px) {
+  .page-gift {
+    --quote-accent: #b03838;
   }
 }
+/* Figma: hero -> cards 56 (mobile); cards -> payment 68 (desktop) */
 .content {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 24px 16px 60px 16px;
-  margin: 0 auto;
-  max-width: 865px;
-}
-.box-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  justify-content: space-between;
-}
-.boxes {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  width: 100%;
-  margin: 0 auto;
-  max-width: 865px;
+  padding-top: 56px;
 }
 @media screen and (min-width: 1024px) {
   .content {
-    padding: 40px 0px 60px 0px;
-  }
-  .boxes {
-    flex-direction: row;
-    gap: 60px;
-  }
-  .box-wrapper {
-    gap: 24px;
+    gap: 68px;
+    padding-top: 44px;
   }
 }
 </style>

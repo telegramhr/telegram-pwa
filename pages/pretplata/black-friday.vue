@@ -29,12 +29,8 @@
 
 <script>
 export default {
-  beforeRouteEnter(to, from, next) {
-    next(() => {
-      setTimeout(() => {
-        window.location.href = '/pretplata'
-      }, 1000)
-    })
+  middleware({ redirect }) {
+    redirect(302, '/pretplata')
   },
   head() {
     return {
