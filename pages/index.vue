@@ -724,7 +724,7 @@ export default {
   display: flex;
   align-items: center;
   gap: 4px;
-  background: black;
+  background: #1c8746;
   color: white;
   padding: 6px;
   font-family: 'Barlow';

@@ -424,7 +424,7 @@
               id="pretplata-promo"
               to="/pretplata/poklon-popust/"
               class="newbtn"
-              >Poklonite pretplatu</app-link
+              >Poklon -50%</app-link
             >
             <a
               v-show="!canLogIn"
@@ -561,7 +561,7 @@ export default {
   display: flex;
   align-items: center;
   gap: 4px;
-  background: black;
+  background: #1c8746;
   color: white;
   padding: 6px;
   font-family: 'Barlow';
@@ -573,7 +573,7 @@ export default {
   margin-right: 10px;
 }
 .gift-btn-telesport {
-  background: black;
+  background: #1c8746;
   color: white;
 }
 .gift-btn img {
