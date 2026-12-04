@@ -19,6 +19,8 @@ export default {
         <intext-promo-family></intext-promo-family>
         <intext-black-friday></intext-black-friday>
         <intext-black-friday-motion></intext-black-friday-motion>
+        <intext-blagdani-26></intext-blagdani-26>
+        <intext-blagdani-26-poklon></intext-blagdani-26-poklon>
         <intext-christmas></intext-christmas>
         <intext-popust-godine></intext-popust-godine>
         <intext-popust-standard></intext-popust-standard>
