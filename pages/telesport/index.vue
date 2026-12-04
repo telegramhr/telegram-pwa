@@ -43,9 +43,9 @@
           <app-link
             v-show="$store.state.user.access?.length"
             id="pretplata-promo"
-            to="/pretplata/poklon/"
+            to="/pretplata/poklon-popust/"
             class="newbtn"
-            >Poklonite pretplatu</app-link
+            >Poklon -50%</app-link
           >
           <app-link
             v-show="!canLogIn"
