@@ -1,3 +1,16 @@
+// Sentry client keys on project 4 (public, they end up in the browser bundle).
+// The dev server sets API_BASE_URL to dev.telegram.hr both when building and
+// when running, and `nuxt dev` runs with NODE_ENV=development. Everything
+// else, including production where API_BASE_URL is unset at runtime, uses
+// the production key.
+const SENTRY_DSN_DEV = 'https://5499783af5390fd4ed4f7eed0e63daa6@sentry.smartcode.rocks/4'
+const SENTRY_DSN_PRODUCTION = 'https://c1db1d7c2b48a8a00ccb3f9ee626a0dd@sentry.smartcode.rocks/4'
+const sentryDsn =
+    /\/\/dev\./.test(process.env.API_BASE_URL || '') ||
+    process.env.NODE_ENV === 'development'
+        ? SENTRY_DSN_DEV
+        : SENTRY_DSN_PRODUCTION
+
 export default {
     // Global page headers (https://go.nuxtjs.dev/config-head)
     globalName: 'telegram',
@@ -516,10 +529,19 @@ export default {
     },
 
     sentry: {
-        dsn: 'https://47b01937396e0d7d1139e7eb75ff9b97@sentry.smartcode.rocks/4',
+        dsn: sentryDsn,
         config: {
             environment: process.env.NODE_ENV || 'development',
             tracesSampleRate: 0,
+            // Sends 5% of errors. Before Sentry was switched off this
+            // project stored 120-175K events a day at 100%.
+            sampleRate: 0.05,
+            ignoreErrors: [
+                'library was not initialized within 5 seconds',
+                '_AutofillCallbackHandler',
+                'Java object is gone',
+                'ResizeObserver loop',
+            ],
             beforeSend(event, hint) {
                 const error = hint && hint.originalException
                 if (error && typeof error === 'object') {
@@ -537,10 +559,13 @@ export default {
                 return event
             },
         },
+        clientConfig: {
+            // Only errors from our own bundles, not ads, Midas or blob: scripts.
+            allowUrls: [/telegram\.hr\/_nuxt\//],
+        },
         clientIntegrations: {
             Dedupe: {},
             ExtraErrorData: {},
-            ReportingObserver: {},
             RewriteFrames: {},
             Vue: { attachProps: true },
         },
