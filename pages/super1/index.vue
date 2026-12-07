@@ -167,6 +167,10 @@
         </div>
       </div>
     </section>
+    <!-- Kraš Bajadera -->
+    <client-only>
+      <bajadera-widget v-if="!hasPremium"></bajadera-widget>
+    </client-only>
     <!-- S1 Top picks -->
     <client-only>
       <super-shopping></super-shopping>
