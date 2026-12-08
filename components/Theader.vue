@@ -26,8 +26,8 @@
               id="pretplatite se - burger menu"
               :to="
                 $route.fullPath.includes('telesport')
-                  ? '/pretplata/50-popust?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
-                  : '/pretplata/50-popust?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
+                  ? '/pretplata/poklon-popust?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
+                  : '/pretplata/poklon-popust?utm_source=theader&utm_medium=direct&utm_campaign=pretplata&utm_content=theader'
               "
               class="signup-btn sub-btn"
               >Popust -50%</app-link

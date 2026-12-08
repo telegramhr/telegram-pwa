@@ -52,7 +52,7 @@
               !$store.state.user.access?.length
             "
             id="pretplata-promo"
-            to="/pretplata/50-popust?utm_source=index_header&utm_medium=direct&utm_campaign=pretplata&utm_content=index_header"
+            to="/pretplata/poklon-popust?utm_source=index_header&utm_medium=direct&utm_campaign=pretplata&utm_content=index_header"
             class="newbtn gift-btn"
           >
             <span class="poklonMobile">Popust -50%</span
