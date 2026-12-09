@@ -422,7 +422,7 @@
                 !$route.fullPath.includes('super1')
               "
               id="pretplata-promo"
-              to="/pretplata/poklon-popust/utm_source=theader&utm_medium=direct&utm_campaign=poklon&utm_content=theader"
+              to="/pretplata/poklon-popust?utm_source=theader&utm_medium=direct&utm_campaign=poklon&utm_content=theader"
               class="newbtn"
               >Poklon -50%</app-link
             >
