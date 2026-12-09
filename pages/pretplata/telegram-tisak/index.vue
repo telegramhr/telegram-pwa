@@ -3,24 +3,55 @@
     <main>
       <section class="tt-hero">
         <div class="tt-container tt-hero__inner">
-          <img
-            class="tt-hero__img"
-            :src="img('hero/newsletter-plenkovic-white.webp')"
-            :srcset="`${img(
-              'hero/newsletter-plenkovic-white-sm.webp'
-            )} 600w, ${img('hero/newsletter-plenkovic-white.webp')} 1080w`"
-            sizes="(min-width: 900px) 560px, 94vw"
-            alt="Naslovnice dnevnog Telegrama"
-            width="1080"
-            height="728"
-            fetchpriority="high"
-          />
+          <div class="tt-hero__stack">
+            <img
+              v-for="n in [1, 2, 3]"
+              :key="n"
+              class="tt-hero__paper"
+              :class="`tt-hero__paper--${n}`"
+              :src="img(`hero/paper-${n}.webp`)"
+              :srcset="`${img(`hero/paper-${n}-sm.webp`)} 618w, ${img(
+                `hero/paper-${n}.webp`
+              )} 1236w`"
+              sizes="(min-width: 900px) 440px, 94vw"
+              alt=""
+              width="1236"
+              height="1179"
+              :fetchpriority="n === 3 ? 'high' : null"
+            />
+            <p class="tt-hero__date">
+              <span class="tt-hero__date-od">U prodaji od</span>
+              <span class="tt-hero__date-day">11.</span>
+              <span class="tt-hero__date-month">siječnja</span>
+            </p>
+          </div>
+          <p class="tt-hero__goal">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle
+                cx="24"
+                cy="24"
+                r="22.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+              />
+              <path
+                d="M14.5 24.5 L21 31 L34 17.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Čitatelji odlučili! Telegram pokreće dnevne novine</span>
+          </p>
           <h1 class="tt-hero__title">
             Samo istina. Svakog jutra na&nbsp;Vašim vratima.
           </h1>
           <p class="tt-hero__lead">
-            Stiže dnevni Telegram, ozbiljne, neovisne i kvalitetne novine. Ako
-            vi to želite.
+            Stiže dnevni Telegram, ozbiljne, neovisne i kvalitetne novine. Jer
+            neke stvari važno je dokumentirati.
           </p>
         </div>
       </section>
@@ -58,9 +89,7 @@
             </article>
           </div>
           <p class="tt-plans__fine">
-            Pretplatu možete kupiti i za nekog drugog. Ako ne prikupimo dovoljno
-            pretplatnika za pokretanje tiskanog izdanja, uplaćeni iznos vraćamo
-            u cijelosti.
+            Pretplatu možete kupiti i za nekog drugog.
           </p>
         </div>
       </section>
@@ -83,8 +112,8 @@
               A mnogi bi voljeli da u Hrvatskoj postoje ozbiljne, kvalitetne i
               neovisne novine koje financiraju čitatelji, a ne moćnici na
               vlasti. Koje slobodno razotkrivaju i dokumentiraju sve koruptivne
-              afere, zataškane istine i društvene anomalije. Pozivamo Vas da nam
-              pomognete pokrenuti ih.
+              afere, zataškane istine i društvene anomalije. Zahvaljujući
+              čitateljima, pokrećemo ih.
             </p>
           </div>
         </div>
@@ -118,8 +147,8 @@
             <details>
               <summary>Kada stiže prvi broj?</summary>
               <p>
-                Kad prikupimo dovoljno pretplatnika. Planiramo ga poslati za
-                nekoliko tjedana, a točan datum javit ćemo Vam e-poštom.
+                Prvi broj stiže u ponedjeljak, 11. siječnja, na vaša kućna vrata
+                i na kioske.
               </p>
             </details>
             <details>
