@@ -54,12 +54,6 @@
               <li>Ako uplata ne stigne, podsjetit ćemo Vas e-poštom.</li>
               <li>Plaćeno razdoblje počinje izlaskom prvog broja.</li>
             </ul>
-            <div class="tt-summary__note">
-              <p>
-                Ako u 30 dana ne prikupimo dovoljno pretplatnika, vraćamo Vam
-                cijeli iznos na račun s kojeg ste platili.
-              </p>
-            </div>
           </aside>
         </div>
       </div>

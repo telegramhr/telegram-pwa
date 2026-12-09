@@ -37,13 +37,6 @@
               </dd>
             </div>
             <div>
-              <dt>Ako ne krenemo</dt>
-              <dd>
-                Ako u 30 dana ne prikupimo dovoljno pretplatnika, vraćamo Vam
-                cijeli iznos.
-              </dd>
-            </div>
-            <div>
               <dt>Vaš Telegram račun</dt>
               <dd v-if="order.hadAccount">
                 Pretplata je povezana s Vašim računom.

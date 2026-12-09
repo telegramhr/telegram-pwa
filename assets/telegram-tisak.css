@@ -153,13 +153,86 @@
   padding-top: 24px;
   padding-bottom: 32px;
 }
-.tisak .tt-hero__img {
-  display: block;
-  /* The photo has a white ground; multiply lets the cream page through. */
-  mix-blend-mode: multiply;
-  width: min(94vw, 420px);
-  height: auto;
+.tisak .tt-hero__stack {
+  position: relative;
+  width: min(94vw, 400px);
+  aspect-ratio: 1236 / 1179;
   margin-bottom: 16px;
+}
+.tisak .tt-hero__paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* "U prodaji od 11. siječnja": cream disc with a thin red ring, pinned to the
+   lower right of the papers */
+.tisak .tt-hero__date {
+  position: absolute;
+  right: -6%;
+  bottom: 4%;
+  z-index: 2;
+  width: 33%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fcf7f0;
+  color: var(--ink);
+  box-shadow: 0 10px 28px rgba(60, 35, 20, 0.2), 0 2px 5px rgba(60, 35, 20, 0.1);
+  text-align: center;
+  line-height: 1;
+}
+.tisak .tt-hero__date::before {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border: 1.5px solid var(--red);
+  border-radius: 50%;
+}
+.tisak .tt-hero__date-od {
+  font: italic 400 13px/1 var(--f-serif);
+}
+.tisak .tt-hero__date-day {
+  margin: 2px 0 3px;
+  font: 600 46px/1 var(--f-serif);
+  letter-spacing: -0.02em;
+  color: var(--red);
+}
+.tisak .tt-hero__date-month {
+  font: 600 11px/1 var(--f-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+@media (max-width: 599px) {
+  .tisak .tt-hero__date {
+    right: -1%;
+    bottom: 1%;
+    width: 36%;
+    padding-bottom: 1%;
+  }
+}
+/* Green "goal reached" line above the title; hidden on phones */
+.tisak .tt-hero__goal {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 14px;
+  font: 600 16px/1.25 var(--f-sans);
+  color: #2e7a4f;
+  text-wrap: balance;
+}
+.tisak .tt-hero__goal svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+@media (max-width: 599px) {
+  .tisak .tt-hero__goal {
+    display: none;
+  }
 }
 .tisak .tt-hero__title {
   font: 500 34px/1.1 var(--f-serif);
@@ -180,9 +253,30 @@
     padding-top: 40px;
     padding-bottom: 40px;
   }
-  .tisak .tt-hero__img {
-    width: 560px;
+  .tisak .tt-hero__stack {
+    width: 440px;
     margin-bottom: 12px;
+  }
+  .tisak .tt-hero__date {
+    right: -10%;
+  }
+  .tisak .tt-hero__date-od {
+    font-size: 15.5px;
+  }
+  .tisak .tt-hero__date-day {
+    font-size: 56px;
+  }
+  .tisak .tt-hero__date-month {
+    font-size: 12px;
+  }
+  .tisak .tt-hero__goal {
+    margin-bottom: 18px;
+    font-size: 19px;
+    gap: 10px;
+  }
+  .tisak .tt-hero__goal svg {
+    width: 26px;
+    height: 26px;
   }
   .tisak .tt-hero__title {
     font-size: 50px;
@@ -194,13 +288,34 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .tisak .tt-hero__img,
+  .tisak .tt-hero__paper,
+  .tisak .tt-hero__date,
+  .tisak .tt-hero__goal,
   .tisak .tt-hero__title,
   .tisak .tt-hero__lead {
     animation: 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-  .tisak .tt-hero__img {
+  /* papers fan out from one pile, then the date pops and the copy rises */
+  .tisak .tt-hero__paper--1 {
+    animation-name: tt-fan-left;
+    animation-delay: 0.25s;
+  }
+  .tisak .tt-hero__paper--2 {
+    animation-name: tt-fan-right;
+    animation-delay: 0.25s;
+  }
+  .tisak .tt-hero__paper--3 {
     animation-name: tt-drop-in;
+    animation-duration: 0.8s;
+  }
+  .tisak .tt-hero__date {
+    animation-name: tt-pop;
+    animation-delay: 0.95s;
+    animation-duration: 0.6s;
+  }
+  .tisak .tt-hero__goal {
+    animation-name: tt-rise;
+    animation-delay: 0.45s;
     animation-duration: 0.8s;
   }
   .tisak .tt-hero__title {
@@ -212,6 +327,36 @@
     animation-name: tt-rise;
     animation-delay: 0.7s;
     animation-duration: 0.8s;
+  }
+}
+@keyframes tt-fan-left {
+  from {
+    opacity: 0;
+    transform: translate(14%, 6%) rotate(-9deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes tt-fan-right {
+  from {
+    opacity: 0;
+    transform: translate(-14%, 10%) rotate(10deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes tt-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 @keyframes tt-drop-in {
