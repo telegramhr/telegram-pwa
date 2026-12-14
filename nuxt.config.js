@@ -449,6 +449,10 @@ export default {
 
     serverMiddleware: [
         { path: '/wcapi/books/featured', handler: '~/server-middleware/books.js' },
+        {
+            path: '/wcapi/unlock-december',
+            handler: '~/server-middleware/unlock-december.js',
+        },
     ],
 
     proxy: {

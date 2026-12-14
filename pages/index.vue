@@ -428,6 +428,10 @@
         </div>
       </div>
     </client-only>
+    <!-- Unlock December (Borko adventski vodič), za sve korisnike -->
+    <client-only>
+      <unlock-december></unlock-december>
+    </client-only>
     <!-- Velika rubrika: Zivot -->
     <div class="full relative column-bottom-pad">
       <category-zone zone="zivot"></category-zone>
