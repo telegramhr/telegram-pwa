@@ -333,14 +333,14 @@
         style="width: 100%"
       />
     </app-link>
-    <Books v-show="$store.state.user.access?.length" />
-    <!-- <div v-show="$store.state.user.access?.length" class="full relative">
+    <!-- <Books v-show="$store.state.user.access?.length" /> -->
+    <div v-show="$store.state.user.access?.length" class="full relative">
       <app-link
         to="https://knjige.telegram.hr/?utm_source=homepage_banner_desktop&utm_medium=direct&utm_campaign=black-friday&utm_content=homepage_banner_desktop"
         class="f32 full flex relative center mobile-side-pad f32-darkened-bg shoo-bottom center bannerMediumMaxWidth desktop-only"
       >
         <img
-          src="@/assets/img/knjige/blagdani/desktop.png"
+          src="@/assets/img/homepage/knjige-dec-desktop.png"
           alt="Blagdanski popusti: do 65% popusta na hit naslove u webshopu Telegram Knjiga"
           class="desktop-only"
         />
@@ -350,13 +350,13 @@
         class="f32 full flex relative center mobile-side-pad f32-darkened-bg shoo-bottom center bannerMediumMaxWidth mobile-only"
       >
         <img
-          src="@/assets/img/knjige/blagdani/mob.png"
+          src="@/assets/img/homepage/knjige-dec-mob.png"
           alt="Blagdanski popusti: do 65% popusta na hit naslove u webshopu Telegram Knjiga"
           class="mobile-only"
           style="width: 100%"
         />
       </app-link>
-    </div> -->
+    </div>
     <client-only>
       <div v-if="!hasPremium" class="full relative">
         <offers-premium></offers-premium>
