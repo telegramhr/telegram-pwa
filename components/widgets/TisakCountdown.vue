@@ -1,62 +1,34 @@
 <template>
-  <!-- Print-subscription widget (Telegram Tisak), goal-reached version: the campaign
-       collected all the subscribers it needed, so this is static markup, no countdown
-       and no progress request. -->
+  <!-- Print-subscription widget (Telegram Tisak), "Napokon." campaign: launch date of
+       the printed daily. Static markup, no countdown and no progress request. -->
   <section class="tgc" aria-labelledby="tgc-title">
     <div class="tgc__inner">
       <div class="tgc__art">
         <img
-          src="/img/tisak-countdown/covers-1200.webp"
+          src="/img/tisak-countdown/newspaper-990.webp"
           srcset="
-            /img/tisak-countdown/covers-640.webp   640w,
-            /img/tisak-countdown/covers-1200.webp 1200w
+            /img/tisak-countdown/newspaper-640.webp 640w,
+            /img/tisak-countdown/newspaper-990.webp 990w
           "
-          sizes="(max-width: 759px) 270px, 280px"
-          width="1200"
-          height="949"
-          alt="Naslovnice dnevnog tiskanog Telegrama"
+          sizes="(max-width: 759px) 360px, (max-width: 1023px) 40vw, 300px"
+          width="990"
+          height="820"
+          alt=""
         />
       </div>
       <div class="tgc__text">
-        <h2 id="tgc-title" class="tgc__title">
-          Čitatelji odlučili! Telegram <span class="tgc__br"></span>pokreće
-          dnevne novine
-        </h2>
+        <h2 id="tgc-title" class="tgc__title">Napokon.</h2>
         <p class="tgc__lead">
-          Prikupili smo sve potrebne pretplatnike.
-          <span class="tgc__nowrap">Hvala vam.</span>
+          Od 11. siječnja. Na svim kioscima i Vašim vratima.
         </p>
       </div>
       <div class="tgc__action">
-        <p class="tgc__goal">
-          <svg class="tgc__goal-icon" viewBox="0 0 48 48" aria-hidden="true">
-            <circle
-              cx="24"
-              cy="24"
-              r="22.5"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            />
-            <path
-              d="M14.5 24.5 L21 31 L34 17.5"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <span>100 %</span>
-        </p>
-        <p class="tgc__label">potrebnih pretplatnika</p>
         <TgButton
           class="tgc__cta"
           href="/pretplata/telegram-tisak/?utm_source=countdown_widget&utm_medium=direct&utm_campaign=telegram_tisak"
           rel=""
           >Pretplatite se</TgButton
         >
-        <p class="tgc__note">Ako želite primati tiskani Telegram</p>
       </div>
     </div>
   </section>
@@ -69,23 +41,21 @@ export default {
 </script>
 
 <style scoped>
-/* Desktop (≥ 1200 px): headline | 100 % + button | covers.
-   Tablet (760–1023 px): headline and covers side by side, 100 % and button below.
-   Phone (< 760 px): stacked and centred, without the lead line. */
+/* Desktop (≥ 1024 px): newspaper | "Napokon." + date line | button.
+   Tablet (760–1023 px): newspaper beside the text, button under the text.
+   Phone (< 760 px): stacked and centred, like the poster. */
 .tgc {
+  --tgc-bg: #fcf1e7; /* the newspaper image has this background baked in */
   --tgc-red: #ae3737;
   --tgc-red-dark: #962e2e;
-  --tgc-green: #2e7a4f;
-  --tgc-beige: #e6dbce;
   --tgc-ink: #121212;
-  --tgc-grey: #5f5f5f;
+  --tgc-text: #363636;
   box-sizing: border-box;
   width: 100%;
   max-width: 1200px;
   margin: 20px auto 28px;
-  background: var(--tgc-beige);
+  background: var(--tgc-bg);
   color: var(--tgc-ink);
-  font-family: Barlow, Arial, sans-serif;
   overflow: hidden;
 }
 .tgc *,
@@ -93,30 +63,18 @@ export default {
 .tgc *::after {
   box-sizing: inherit;
 }
-.tgc__nowrap {
-  white-space: nowrap;
-}
-.tgc__br {
-  display: block;
-}
 
 .tgc__inner {
   display: grid;
-  grid-template-columns: 520px minmax(0, 1fr) 280px;
-  grid-template-areas: 'text action art';
-  column-gap: 28px;
+  grid-template-columns: 300px minmax(0, 1fr) auto;
+  grid-template-areas: 'art text action';
+  column-gap: 36px;
   align-items: center;
-  padding: 50px 8px 50px 44px;
-}
-.tgc__text {
-  grid-area: text;
-}
-.tgc__action {
-  grid-area: action;
+  padding: 30px 44px 30px 24px;
 }
 .tgc__art {
   grid-area: art;
-  margin: -22px 0 -26px; /* the artwork has transparent room for shadows */
+  margin: -8px 0 -6px;
 }
 .tgc__art img {
   display: block;
@@ -124,65 +82,40 @@ export default {
   height: auto;
 }
 
-/* always two compact lines: "Čitatelji odlučili! Telegram / pokreće dnevne novine" */
+/* The type scales with the text column (cqi); the px sizes in the font
+   shorthands are the fallback for browsers without container units. */
+.tgc__text {
+  grid-area: text;
+  container-type: inline-size;
+}
 .tgc__title {
   margin: 0;
-  font: 700 36px/1.16 Lora, Georgia, serif;
-  letter-spacing: -0.005em;
+  font: 700 72px/0.88 Lora, Georgia, serif;
+  font-size: min(128px, 22.5cqi);
+  letter-spacing: -0.022em;
   color: var(--tgc-ink);
-  white-space: nowrap;
 }
 .tgc__lead {
-  margin: 14px 0 0;
-  font: 300 20px/1.4 Barlow, Arial, sans-serif;
-  color: var(--tgc-grey);
+  margin: 22px 0 0;
+  font: 400 28px/1.06 Lora, Georgia, serif;
+  font-size: min(46px, 8.6cqi);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--tgc-text);
 }
-
 .tgc__action {
-  padding-left: 28px;
-  border-left: 1px solid #c9b9a7;
-  text-align: center;
-}
-.tgc__goal {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.22em;
-  margin: 0;
-  font: 700 62px/1 Lora, Georgia, serif;
-  color: var(--tgc-green);
-  letter-spacing: -0.02em;
-  font-variant-numeric: lining-nums;
-  white-space: nowrap;
-}
-.tgc__goal-icon {
-  position: relative;
-  top: 0.02em;
-  flex: none;
-  width: 0.74em;
-  height: 0.74em;
-}
-.tgc__label {
-  margin: 6px 0 0;
-  font: 400 15px/1.3 Barlow, Arial, sans-serif;
-  color: var(--tgc-green);
-  white-space: nowrap;
-}
-.tgc__note {
-  margin: 10px 0 0;
-  font: 400 15px/1.3 Barlow, Arial, sans-serif;
-  color: var(--tgc-grey);
+  grid-area: action;
 }
 
-/* TgButton, recoloured to the campaign red and sized as in the design */
+/* TgButton, recoloured to the campaign red and sized as in the design.
+   Its label has 4px side padding of its own, so paddings here are 4px less. */
 .tgc__cta.tg-button {
-  display: flex;
-  width: 100%;
-  height: 54px;
-  margin: 18px 0 0;
-  border-radius: 999px;
+  height: 56px;
+  padding: 0 36px;
+  border-radius: 3px;
   background: var(--tgc-red);
-  font-size: 18px;
+  box-shadow: none;
+  font-size: 16px;
   letter-spacing: 0.03em;
 }
 .tgc__cta.tg-button:hover,
@@ -197,26 +130,25 @@ export default {
 
 @media (max-width: 1199px) {
   .tgc__inner {
-    grid-template-columns: minmax(0, 1fr) 270px 230px;
-    padding: 40px 8px 40px 36px;
-  }
-  .tgc__title {
-    font-size: 30px;
+    grid-template-columns: 280px minmax(0, 1fr) auto;
+    column-gap: 32px;
+    padding: 20px 36px 20px 24px;
   }
   .tgc__lead {
-    font-size: 17px;
+    margin-top: 18px;
   }
-  .tgc__goal {
-    font-size: 54px;
-  }
-  .tgc__art {
-    margin: -14px 0 -18px;
+  .tgc__cta.tg-button {
+    padding: 0 26px;
   }
 }
 
 @media (max-width: 1099px) {
-  .tgc__title {
-    font-size: 28px;
+  .tgc__inner {
+    grid-template-columns: 250px minmax(0, 1fr) auto;
+    column-gap: 28px;
+  }
+  .tgc__cta.tg-button {
+    padding: 0 20px;
   }
 }
 
@@ -225,105 +157,81 @@ export default {
     margin: 16px 0 24px;
   }
   .tgc__inner {
-    grid-template-columns: minmax(0, 1fr) 250px;
-    grid-template-areas: 'text art' 'action art';
-    column-gap: 24px;
-    padding: 24px 20px 24px 28px;
+    grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+    grid-template-areas: 'art text' 'art action';
+    column-gap: 28px;
+    padding: 30px 32px 30px 20px;
+  }
+  .tgc__art {
+    margin: 0;
   }
   .tgc__text {
     align-self: end;
   }
-  .tgc__lead {
-    font-size: 16px;
+  .tgc__title {
+    font-size: min(116px, 22.5cqi);
   }
-  /* 2×2: 100 % | button, label | note */
+  .tgc__lead {
+    margin-top: 16px;
+    font-size: min(40px, 8.6cqi);
+  }
   .tgc__action {
     align-self: start;
-    display: grid;
-    grid-template-columns: auto auto;
-    grid-template-areas: 'goal cta' 'label note';
-    justify-content: start;
-    align-items: center;
-    column-gap: 40px;
-    row-gap: 6px;
-    margin-top: 22px;
-    padding: 0;
-    border: 0;
-    text-align: left;
-  }
-  .tgc__goal {
-    grid-area: goal;
-    justify-content: flex-start;
-    font-size: 40px;
-  }
-  .tgc__label {
-    grid-area: label;
-    margin: 0;
-    font-size: 14px;
+    margin-top: 24px;
   }
   .tgc__cta.tg-button {
-    grid-area: cta;
-    width: auto;
-    height: 46px;
-    margin: 0;
-    padding: 0 30px;
-    font-size: 16px;
-  }
-  .tgc__note {
-    grid-area: note;
-    margin: 0;
-    text-align: center;
-    font-size: 13px;
-  }
-}
-
-@media (max-width: 899px) {
-  .tgc__inner {
-    grid-template-columns: minmax(0, 1fr) 190px;
+    height: 52px;
+    padding: 0 32px;
   }
 }
 
 @media (max-width: 759px) {
+  /* sized from the widget, not the viewport: the page wrapper adds side margins */
   .tgc {
+    container-type: inline-size;
     margin: 10px 0 16px;
   }
   .tgc__inner {
-    display: block;
-    padding: 6px 16px 20px;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 16px 24px;
     text-align: center;
   }
-  .tgc__art {
-    margin: 0 auto -10px;
-    max-width: 270px;
+  /* title and lead become flex items, so the newspaper can sit between them */
+  .tgc__text {
+    display: contents;
   }
   .tgc__title {
-    font-size: min(26px, calc((100vw - 32px) / 13));
+    position: relative; /* keeps the "p" above the opaque newspaper image */
+    z-index: 1;
+    order: 1;
+    font-size: min(96px, calc((100vw - 64px) / 4.4));
+    font-size: min(96px, calc((100cqi - 32px) / 4.4));
   }
-  .tgc__lead {
-    display: none;
-  }
-  .tgc__action {
-    display: block;
-    margin: 0;
-    text-align: center;
-  }
-  .tgc__goal {
-    justify-content: center;
-    margin-top: 14px;
-  }
-  .tgc__label {
-    margin-top: 6px;
-    white-space: normal;
-  }
-  .tgc__cta.tg-button {
+  .tgc__art {
+    order: 2;
     width: 100%;
     max-width: 360px;
-    margin: 14px auto 0;
-    padding: 0;
+    margin: 8px auto 14px;
   }
-  .tgc__note {
-    margin-top: 8px;
-    font-size: 14px;
+  .tgc__lead {
+    order: 3;
+    margin: 0;
+    font-size: min(32px, calc((100vw - 64px) / 11.5));
+    font-size: min(32px, calc((100cqi - 32px) / 11.5));
+  }
+  .tgc__action {
+    order: 4;
+    align-self: stretch;
+    margin: 0;
+  }
+  .tgc__cta.tg-button {
+    display: flex;
+    width: 100%;
+    max-width: 360px;
+    height: 48px;
+    margin: 24px auto 0;
+    padding: 0;
   }
 }
 </style>

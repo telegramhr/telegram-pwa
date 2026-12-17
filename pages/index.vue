@@ -136,7 +136,7 @@
         </div>
       </div>
     </div>
-    <!-- Print subscription countdown (Telegram Tisak) -->
+    <!-- Print subscription widget (Telegram Tisak) -->
     <div class="full center mobile-side-pad">
       <tisak-countdown></tisak-countdown>
     </div>
