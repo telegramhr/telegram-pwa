@@ -18,7 +18,7 @@
         <breaking></breaking>
         <hometop-ten></hometop-ten>
       </client-only>
-      <!-- Print subscription countdown (Telegram Tisak), Telegram articles only -->
+      <!-- Print subscription widget (Telegram Tisak), Telegram articles only -->
       <div v-if="showTisakCountdown" class="full center mobile-side-pad">
         <tisak-countdown></tisak-countdown>
       </div>
