@@ -66,11 +66,16 @@ export default ({ app }) => {
           !alreadyReloaded()
         ) {
           // Dotmetrics' door.js decides consent once, at load time: it latches
-          // on cmpuishown (lr=true) and calls removeEventListener, so it never
-          // re-evaluates when the user later consents and stays in anonymous
-          // NCS mode for the rest of the page view. Reloading is the only way
-          // to re-run its checkTCF(). Same applies to any other vendor script
-          // already initialised under the pre-consent state.
+          // on cmpuishown and calls removeEventListener, so it never
+          // re-evaluates when the user later consents. Reloading is the only
+          // way to re-run its checkTCF(). Same applies to any other vendor
+          // script already initialised under the pre-consent state.
+          // Since 2026-12-21 (Ipsos change) door.js reads vendor 896 consent
+          // from the TC string on cmpuishown too, not only on tcloaded. So a
+          // RE-SHOWN banner that keeps the earlier consent (e.g. after adding
+          // vendors) is already counted as consented before this reload. The
+          // reload is still needed for first visits and for full consent
+          // resets, where the pre-click page view is anonymous (NCS).
           // Stash the real referrer so the head script can restore it after
           // the reload. Store even when empty: direct traffic would otherwise
           // come back as a telegram.hr self-referral, which is worse than blank.

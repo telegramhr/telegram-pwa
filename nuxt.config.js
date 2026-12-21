@@ -108,7 +108,11 @@ export default {
             //
             // door.js does its OWN consent gating — checkTCF() handles tcloaded /
             // useractioncomplete / cmpuishown — so we only need __tcfapi to EXIST,
-            // not the user's decision.
+            // not the user's decision. Since 2026-12-21 door.js reads vendor 896
+            // consent from the TC string on cmpuishown as well as tcloaded, so a
+            // re-shown banner that retains prior consent counts as consented. A
+            // first visit, a full consent reset, and the no-consent stub below
+            // are still counted as anonymous.
             //
             // Gate on googlefc's CONSENT_API_READY. It is event-driven and fired in
             // 6/6 throttled runs; a 50ms __tcfapi poll with an 8s ceiling gave up
