@@ -326,11 +326,18 @@ export default {
       )
     },
     extraClass() {
-      if (this.posts.length) {
-        if (this.posts[0].category_slug.includes('telesport')) {
+      // Theme the page only when the whole initial batch is from that section;
+      // slice keeps the result stable as loadMore appends to posts.
+      const initial = this.posts.slice(0, 12)
+      if (initial.length) {
+        const allIn = (slug) =>
+          initial.every(
+            (post) => post.category_slug && post.category_slug.includes(slug)
+          )
+        if (allIn('telesport')) {
           return 'telesport favbet'
         }
-        if (this.posts[0].category_slug.includes('super1')) {
+        if (allIn('super1')) {
           return 'superone fancy-rubrika'
         }
       }
