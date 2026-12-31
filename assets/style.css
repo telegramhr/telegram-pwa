@@ -97,10 +97,6 @@
     --tg-primary-highlight-color: #376cae;
 }
 
-.favbet * {
-    --tg-primary-highlight-color: #ff267e;
-}
-
 .pitanje-zdravlja * {
     --tg-primary-highlight-color: #0a80c5;
 }
@@ -588,8 +584,7 @@ h2.section-title {
     }
 }
 
-#offer-premium .noththree.subsection-title,
-#offer-premium-jgl .noththree.subsection-title {
+#offer-premium .noththree.subsection-title {
     border-bottom: none;
 }
 
@@ -18122,16 +18117,6 @@ header {
     display: flex;
 }
 
-.favbet-section,
-.dark-mode .favbet-section,
-.dark-mode .telesport .favbet-section,
-.dark-mode.telesport .favbet-section,
-.contrast-mode .favbet-section,
-.domoljub-mode .favbet-section {
-    background-color: #000055;
-    color: white;
-}
-
 .hnl-section,
 .dark-mode .hnl-section,
 .dark-mode .telesport .hnl-section,
@@ -18196,68 +18181,6 @@ header {
 
 .cantha-block-title .menu .cantha-submenu.wc-submenu>a:hover {
     color: #5a4300;
-}
-
-.favbet-section * {
-    --tg-primary-highlight-color: #ff267e;
-}
-
-.favbet-section .noththree.subsection-title img {
-    height: 16px;
-    width: auto;
-    display: inline-block;
-    position: relative;
-    bottom: -2.5px;
-    margin-right: 0px;
-    margin-left: 4px;
-}
-
-.favbet-section .noththree.subsection-title {
-    color: #ff267e;
-}
-
-.highlight-tile {
-    background-color: #ff267e;
-    color: #000055;
-    padding-left: 0.4em;
-    padding-right: 0.4em;
-}
-
-.cantha-block-title .menu a.highlight-tile {
-    opacity: 1;
-}
-
-.highlight-tile img {
-    width: 76px;
-    width: 5em;
-    padding-top: 0.2em;
-    padding-bottom: 0.2em;
-    margin-left: 0.4em;
-}
-
-.brought-by {
-    position: absolute;
-    top: 0px;
-    right: 48px;
-    height: 100%;
-    width: 200px;
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    font-family: 'Barlow', sans-serif;
-    font-weight: 600;
-}
-
-.homepage .brought-by {
-    top: -12px;
-}
-
-.brought-by span {
-    opacity: 0.7;
-}
-
-.brought-by img {
-    height: 1.4em;
-    margin-left: 0.4em;
 }
 
 #telegram_background {
