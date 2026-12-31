@@ -40,21 +40,6 @@
             <h1 v-else class="full center-text">
               Članci na temu {{ cat | parseCat }}
             </h1>
-            <div
-              v-if="
-                $route.params.tema === 'uefa-euro-2024' ||
-                $route.params.tema === 'olimpijske-igre-2024' ||
-                $route.params.tems === 'budi-u-igri-uz-favbet' ||
-                $route.params.tems === 'svjetsko-rukometno-prvenstvo-uz-favbet'
-              "
-              class="center desktop-only brought-by"
-            >
-              <span>Powered by</span>
-              <img
-                src="@/assets/img/logo_favbet_magenta.svg"
-                alt="Favbet logo"
-              />
-            </div>
           </div>
           <div
             class="full column-horizontal-pad column-top-pad mobile-side-pad"
@@ -103,17 +88,8 @@
         </div>
       </div>
       <client-only>
-        <jgl-premium
-          v-if="
-            $route.params.tema === 'uefa-euro-2024' ||
-            $route.params.tema === 'olimpijske-igre-2024' ||
-            $route.params.tema === 'budi-u-igri-uz-favbet' ||
-            $route.params.tema === 'svjetsko-rukometno-prvenstvo-uz-favbet'
-          "
-          site="ts"
-        ></jgl-premium>
         <!-- Prekid newsletter -->
-        <div v-else class="full relative">
+        <div class="full relative">
           <div class="container flex relative">
             <div class="full column-full-pad">
               <div class="full column-bottom-border"></div>
@@ -335,7 +311,7 @@ export default {
             (post) => post.category_slug && post.category_slug.includes(slug)
           )
         if (allIn('telesport')) {
-          return 'telesport favbet'
+          return 'telesport'
         }
         if (allIn('super1')) {
           return 'superone fancy-rubrika'

@@ -1,5 +1,5 @@
 <template>
-  <div class="main-container flex telesport ts-home favbet">
+  <div class="main-container flex telesport ts-home">
     <!-- Wallpapers -->
     <client-only>
       <div v-if="!$mobile" class="container wallpaper-banners animate">
@@ -91,22 +91,18 @@
           ></a>
           <app-link to="/telesport" class="logo"
             ><img
-              src="@/assets/img/telesport_logo_pink_black.svg"
+              src="@/assets/img/telesport_logo_black.svg"
               class="light-mode-only"
               alt="Telesport logo" />
             <img
-              src="@/assets/img/telesport_logo_pink_black.svg"
+              src="@/assets/img/telesport_logo_black.svg"
               class="contrast-mode-only"
               alt="Telesport logo" />
             <img
-              src="@/assets/img/telesport_logo_pink_white.svg"
+              src="@/assets/img/telesport_logo_white.svg"
               alt="Telesport logo"
               class="dark-mode-only"
           /></app-link>
-          <div class="center desktop-only brought-by">
-            <span>Powered by</span>
-            <img src="@/assets/img/logo_favbet_magenta.svg" alt="Favbet logo" />
-          </div>
           <a
             aria-label="Prikaži tražilicu"
             class="cantha-searchbtn"
@@ -335,11 +331,6 @@
         </div>
       </div>
     </div>
-    <client-only>
-      <div v-if="!hasPremium" class="full relative">
-        <jgl-premium site="ts"></jgl-premium>
-      </div>
-    </client-only>
     <!-- Euro 24 -->
     <div
       class="full relative darkened-bg column-top-margin column-bottom-margin column-bottom-pad mobile-vertical-pad hnl-section dark-mode"
